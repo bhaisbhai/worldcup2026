@@ -30,6 +30,11 @@
     { "src": "/group-debug", "dest": "/group-debug.html" },
     { "src": "/debug-live", "dest": "/debug-live.html" },
     { "src": "/debug-bracket", "dest": "/debug-bracket.html" },
+    {
+      "src": "/arms-house(?:/(.*))?",
+      "status": 308,
+      "headers": { "Location": "https://arms-house-edition-production.up.railway.app/$1" }
+    },
     { "src": "/wheelie-fun/(.+)", "dest": "https://game-buddy-pl.vercel.app/games/wheelie-fun-turbo/$1" },
     { "src": "/wheelie-fun/?", "dest": "https://game-buddy-pl.vercel.app/games/wheelie-fun-turbo/" },
     { "handle": "filesystem" },
