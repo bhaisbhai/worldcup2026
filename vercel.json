@@ -25,6 +25,7 @@
     { "src": "api/wft-scores.js", "use": "@vercel/node" }
   ],
   "routes": [
+    { "src": "/api/xb-scores", "dest": "https://game-buddy-pl.vercel.app/api/xb-scores" },
     { "src": "/api/(.*)", "dest": "/api/$1.js" },
     { "src": "/assets/(.*)", "dest": "/public/assets/$1" },
     { "src": "/group-debug", "dest": "/group-debug.html" },
@@ -37,6 +38,7 @@
     },
     { "src": "/wheelie-fun/(.+)", "dest": "https://game-buddy-pl.vercel.app/games/wheelie-fun-turbo/$1" },
     { "src": "/wheelie-fun/?", "dest": "https://game-buddy-pl.vercel.app/games/wheelie-fun-turbo/" },
+    { "src": "/crossbar-challenge/?", "dest": "https://game-buddy-pl.vercel.app/games/crossbar-challenge/index.html" },
     { "handle": "filesystem" },
     { "src": "/(.*)", "dest": "/index.html" }
   ]
