@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Game Buddy Games</title>
+<meta name="description" content="Every Game Buddy game in one place: kart racing, football, fighting, pinball and more. Tap a game to start playing in your browser.">
+<meta name="theme-color" content="#140b24">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Fredoka:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#140b24;--bg2:#1f1236;--ink:#fff4df;--mut:#c9b6e4;--ember:#ffb22e;--lagoon:#26d3d0;--pink:#ff4fd8;--line:rgba(255,255,255,.12)}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:radial-gradient(ellipse at 50% -10%,#3a1d63 0%,var(--bg) 55%) fixed,var(--bg);color:var(--ink);font:16px/1.5 Fredoka,system-ui,sans-serif;overflow-x:clip;
+  padding:calc(18px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(28px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.wrap{max-width:1120px;margin:0 auto}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.brand{display:flex;align-items:baseline;gap:10px;text-decoration:none;color:inherit}
+.brand b{font-family:Bungee,Impact,sans-serif;font-weight:400;font-size:clamp(26px,5vw,40px);line-height:1;color:var(--ember);text-shadow:0 3px 0 #a3420c}
+.brand span{font-family:Bungee,Impact,sans-serif;font-size:clamp(14px,2.4vw,18px);color:var(--lagoon)}
+.home{color:var(--mut);font-size:14px;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:8px 14px;white-space:nowrap}
+.home:hover{color:var(--ink);border-color:var(--mut)}
+.tag{margin:-6px 0 20px;color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:16px}
+.card{display:flex;flex-direction:column;background:var(--bg2);border:1px solid var(--line);border-radius:18px;overflow:hidden;text-decoration:none;color:inherit;
+  box-shadow:0 10px 24px rgba(0,0,0,.35);transition:transform .15s ease,border-color .15s ease}
+.card:hover,.card:focus-visible{transform:translateY(-3px);border-color:var(--ember);outline:none}
+.card:active{transform:translateY(0) scale(.99)}
+.shot{position:relative;aspect-ratio:16/9;background:#000}
+.shot img{width:100%;height:100%;object-fit:cover;display:block}
+.play{position:absolute;right:10px;bottom:10px;font-family:Bungee,sans-serif;font-size:14px;background:var(--ember);color:#1a0f2b;border-radius:12px;padding:7px 14px;box-shadow:0 4px 0 #a3420c}
+.body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+h2{font-family:Bungee,Impact,sans-serif;font-weight:400;font-size:20px;line-height:1.1;margin:0}
+p{margin:0;color:var(--mut);font-size:15px;line-height:1.4}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.chips i{font-style:normal;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.08);color:var(--ink)}
+.chips i.on{background:rgba(38,211,208,.18);color:var(--lagoon)}
+.chips i.pad{background:rgba(255,79,216,.16);color:#ff9be9}
+/* featured tile: wide on bigger screens */
+.feat{grid-column:1/-1}
+@media(min-width:760px){.feat{flex-direction:row}.feat .shot{flex:1.4}.feat .body{flex:1;justify-content:center;padding:22px 24px;gap:10px}.feat h2{font-size:30px}.feat p{font-size:17px}.feat .chips{margin-top:6px}}
+footer{margin-top:28px;text-align:center;color:var(--mut);font-size:13px}
+footer a{color:var(--mut)}
+@media (prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="/games"><b>GAME BUDDY</b><span>GAMES</span></a>
+    <a class="home" href="/">← Football</a>
+  </header>
+  <p class="tag">Pick a game, bruv. Everything plays right here in your browser, on phone or computer.</p>
+
+  <main class="grid" id="grid"></main>
+
+  <footer>Made by Ganda Games · <a href="mailto:ganda-games@googlegroups.com">ganda-games@googlegroups.com</a></footer>
+</div>
+<script>
+{
+  // one entry per game: where it lives on game-buddy.co.uk, its tile picture and badges
+  const GAMES = [
+    {id:'wheelie-fun', name:'Wheelie Fun', href:'/wheelie-fun/', feat:true,
+     blurb:'Kart racing across 53 crazy tracks: jet skis, gliders, giant tubes and a crumbling cliff. Bash rivals, pop wheelies and race friends online.',
+     chips:[['1P'],['Online','on'],['Party','on']]},
+    {id:'football-madness', name:'Football Madness', href:'/football-madness',
+     blurb:'Floodlit derby football. Classic or Specials, where the gold ball scores double.',
+     chips:[['1P'],['2P phones','on'],['Phone pad','pad']]},
+    {id:'arms-house', name:'Arms House', href:'/arms-house',
+     blurb:'Eighteen fighters, one night in London. Arcade, versus and Rumble Mode.',
+     chips:[['1P'],['2P'],['Phone pad','pad']]},
+    {id:'crossbar-challenge', name:'Crossbar Challenge', href:'/crossbar-challenge',
+     blurb:'Ping the bar from further back every level. Fight the wind, top the leaderboard.',
+     chips:[['1P'],['Leaderboard','on']]},
+    {id:'keepy-uppy', name:'Keepy-Uppy King', href:'/#keepy-uppy',
+     blurb:'Retro keepy-uppies. How long can you keep the ball off the floor?',
+     chips:[['1P']]},
+    {id:'pinning-ballz', name:'Pinning Ballz', href:'/pinning-ballz',
+     blurb:'Neon pinball with four bonkers tables, jelly bumpers and a boss.',
+     chips:[['1P'],['Leaderboard','on']]},
+    {id:'streatham-fighter', name:'Streatham Fighter', href:'/streatham-fighter',
+     blurb:'Six-level South London dash. Dodge the crowds, fight the ambushes, beat the boss.',
+     chips:[['1P']]}
+  ];
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  document.getElementById('grid').innerHTML = GAMES.map(g => `
+    <a class="card${g.feat ? ' feat' : ''}" href="${esc(g.href)}" aria-label="Play ${esc(g.name)}">
+      <div class="shot"><img src="/assets/games/${esc(g.id)}.jpg" alt="" loading="${g.feat ? 'eager' : 'lazy'}" width="640" height="360"><span class="play">▶ PLAY</span></div>
+      <div class="body"><h2>${esc(g.name)}</h2><p>${esc(g.blurb)}</p>
+        <div class="chips">${g.chips.map(([t, c]) => `<i class="${c || ''}">${esc(t)}</i>`).join('')}</div></div>
+    </a>`).join('');
+}
+</script>
+</body>
+</html>

@@ -2298,6 +2298,8 @@ function closeGame() {
 function _gameEscHandler(e) {
   if (e.key === 'Escape') closeGame();
 }
+// direct link from the Game Buddy games launcher: game-buddy.co.uk/#keepy-uppy opens the game straight away
+if (location.hash === '#keepy-uppy') window.addEventListener('load', () => { try { openGame(); } catch (e) {} });
 
 function openSearch(){
   document.getElementById('searchOverlay').classList.remove('hidden');
