@@ -36,6 +36,11 @@
       "status": 308,
       "headers": { "Location": "https://arms-house-edition-production.up.railway.app/$1" }
     },
+    {
+      "src": "/football-madness(?:/(.*))?",
+      "status": 308,
+      "headers": { "Location": "https://first-touch-football-production.up.railway.app/$1" }
+    },
     { "src": "/wheelie-fun/(.+)", "dest": "https://game-buddy-pl.vercel.app/games/wheelie-fun-turbo/$1" },
     { "src": "/wheelie-fun/?", "dest": "https://game-buddy-pl.vercel.app/games/wheelie-fun-turbo/" },
     { "src": "/crossbar-challenge/?", "dest": "https://game-buddy-pl.vercel.app/games/crossbar-challenge/index.html" },
