@@ -3,6 +3,7 @@
   "builds": [
     { "src": "index.html", "use": "@vercel/static" },
     { "src": "games.html", "use": "@vercel/static" },
+    { "src": "keepy-uppy.html", "use": "@vercel/static" },
     { "src": "group-debug.html", "use": "@vercel/static" },
     { "src": "debug-live.html", "use": "@vercel/static" },
     { "src": "debug-bracket.html", "use": "@vercel/static" },
@@ -48,8 +49,11 @@
     { "src": "/crossbar-challenge/?", "dest": "https://game-buddy-pl.vercel.app/games/crossbar-challenge/index.html" },
     { "src": "/pinning-ballz/?", "dest": "https://game-buddy-pl.vercel.app/games/pinning-ballz/index.html" },
     { "src": "/streatham-fighter/?", "dest": "https://game-buddy-pl.vercel.app/games/streatham-fighter/index.html" },
+    { "src": "/", "dest": "/games.html" },
     { "src": "/games/?", "dest": "/games.html" },
+    { "src": "/keepy-uppy/?", "dest": "/keepy-uppy.html" },
+    { "src": "/football/?", "dest": "/index.html" },
     { "handle": "filesystem" },
-    { "src": "/(.*)", "dest": "/index.html" }
+    { "src": "/(.*)", "dest": "/games.html" }
   ]
 }
