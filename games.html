@@ -5,87 +5,147 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Game Buddy Games</title>
 <meta name="description" content="Every Game Buddy game in one place: kart racing, football, fighting, pinball and more. Tap a game to start playing in your browser.">
-<meta name="theme-color" content="#140b24">
+<meta name="theme-color" content="#0d0718">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Fredoka:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#140b24;--bg2:#1f1236;--ink:#fff4df;--mut:#c9b6e4;--ember:#ffb22e;--lagoon:#26d3d0;--pink:#ff4fd8;--line:rgba(255,255,255,.12)}
+:root{--bg:#0d0718;--ink:#fff4df;--mut:#c9b6e4;--ember:#ffb22e;--lagoon:#26d3d0}
 *{box-sizing:border-box;min-width:0}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:radial-gradient(ellipse at 50% -10%,#3a1d63 0%,var(--bg) 55%) fixed,var(--bg);color:var(--ink);font:16px/1.5 Fredoka,system-ui,sans-serif;overflow-x:clip;
-  padding:calc(18px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(28px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
-.wrap{max-width:1120px;margin:0 auto}
-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
-.brand{display:flex;align-items:baseline;gap:10px;text-decoration:none;color:inherit}
-.brand b{font-family:Bungee,Impact,sans-serif;font-weight:400;font-size:clamp(26px,5vw,40px);line-height:1;color:var(--ember);text-shadow:0 3px 0 #a3420c}
-.brand span{font-family:Bungee,Impact,sans-serif;font-size:clamp(14px,2.4vw,18px);color:var(--lagoon)}
-.home{color:var(--mut);font-size:14px;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:8px 14px;white-space:nowrap}
-.home:hover{color:var(--ink);border-color:var(--mut)}
-.tag{margin:-6px 0 20px;color:var(--mut)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:16px}
-.card{display:flex;flex-direction:column;background:var(--bg2);border:1px solid var(--line);border-radius:18px;overflow:hidden;text-decoration:none;color:inherit;
-  box-shadow:0 10px 24px rgba(0,0,0,.35);transition:transform .15s ease,border-color .15s ease}
-.card:hover,.card:focus-visible{transform:translateY(-3px);border-color:var(--ember);outline:none}
-.card:active{transform:translateY(0) scale(.99)}
-.shot{position:relative;aspect-ratio:16/9;background:#000}
-.shot img{width:100%;height:100%;object-fit:cover;display:block}
-.play{position:absolute;right:10px;bottom:10px;font-family:Bungee,sans-serif;font-size:14px;background:var(--ember);color:#1a0f2b;border-radius:12px;padding:7px 14px;box-shadow:0 4px 0 #a3420c}
-.body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
-h2{font-family:Bungee,Impact,sans-serif;font-weight:400;font-size:20px;line-height:1.1;margin:0}
-p{margin:0;color:var(--mut);font-size:15px;line-height:1.4}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
-.chips i{font-style:normal;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.08);color:var(--ink)}
-.chips i.on{background:rgba(38,211,208,.18);color:var(--lagoon)}
-.chips i.pad{background:rgba(255,79,216,.16);color:#ff9be9}
-/* featured tile: wide on bigger screens */
-.feat{grid-column:1/-1}
-@media(min-width:760px){.feat{flex-direction:row}.feat .shot{flex:1.4}.feat .body{flex:1;justify-content:center;padding:22px 24px;gap:10px}.feat h2{font-size:30px}.feat p{font-size:17px}.feat .chips{margin-top:6px}}
-footer{margin-top:28px;text-align:center;color:var(--mut);font-size:13px}
-footer a{color:var(--mut)}
-@media (prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Fredoka,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+a{color:inherit}
+.disp{font-family:Bungee,Impact,sans-serif;font-weight:400}
+.play{display:inline-block;text-decoration:none;font-family:Bungee,sans-serif;color:#1a0f2b;background:var(--ember);border-radius:16px;box-shadow:0 6px 0 #a3420c;transition:transform .12s}
+.play:hover{transform:translateY(-2px)}.play:active{transform:translateY(3px);box-shadow:0 3px 0 #a3420c}
+.chip{display:inline-block;font-size:14px;font-weight:600;padding:6px 13px;border-radius:999px;background:rgba(255,255,255,.12)}
+:focus-visible{outline:3px solid var(--lagoon);outline-offset:3px}
+
+/* ===== desktop and tablet: console home screen ===== */
+#console{position:fixed;inset:0;overflow:hidden;display:none}
+.bg{position:absolute;inset:-2%;width:104%;height:104%;object-fit:cover;filter:blur(10px) saturate(1.25) brightness(.8);opacity:0;transition:opacity .45s ease}
+.bg.on{opacity:1}
+.shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,7,24,.96) 0%,rgba(13,7,24,.82) 34%,rgba(13,7,24,.2) 70%,rgba(13,7,24,.5) 100%),linear-gradient(0deg,rgba(13,7,24,1) 0%,rgba(13,7,24,.85) 22%,rgba(13,7,24,0) 48%)}
+.ui{position:absolute;inset:0;display:flex;flex-direction:column;padding:clamp(24px,4vh,44px) clamp(28px,4.5vw,72px) clamp(24px,5vh,52px)}
+.top{display:flex;align-items:baseline;gap:14px}
+.top .disp{font-size:30px;color:var(--ember)}
+.top span{color:var(--mut);font-size:15px}
+.hero{margin:auto 0 0;max-width:600px;display:flex;flex-direction:column;gap:16px;padding-bottom:clamp(20px,4vh,44px)}
+.kind{font-size:14px;font-weight:600;letter-spacing:.08em;color:var(--lagoon)}
+.hero h1{margin:0;font-size:clamp(48px,6.2vw,84px);line-height:.95;text-shadow:0 6px 24px rgba(0,0,0,.5)}
+.hero p{margin:0;font-size:clamp(17px,1.5vw,21px);color:#e8dcf6;max-width:540px}
+.hero .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:8px}
+.hero .play{font-size:24px;padding:16px 40px}
+.shelf{display:flex;gap:clamp(10px,1.2vw,18px);align-items:flex-end;overflow-x:auto;scrollbar-width:none;padding:8px 4px 4px;margin:-8px -4px 0}
+.shelf::-webkit-scrollbar{display:none}
+.tile{flex:none;display:flex;flex-direction:column;gap:10px;text-decoration:none;width:clamp(110px,12.5vw,190px);transition:width .2s ease}
+.tile .pic{display:block;aspect-ratio:16/9;border-radius:14px;overflow:hidden;opacity:.7;box-shadow:0 10px 24px rgba(0,0,0,.5);transition:opacity .2s,box-shadow .2s}
+.tile img{width:100%;height:100%;object-fit:cover;display:block}
+.tile .nm{font-size:14px;font-weight:600;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile.on{width:clamp(190px,20vw,300px)}
+.tile.on .pic{opacity:1;outline:4px solid var(--ember);outline-offset:4px;box-shadow:0 18px 40px rgba(0,0,0,.6)}
+.tile.on .nm{font-family:Bungee,sans-serif;font-weight:400;font-size:16px;color:var(--ember)}
+.tile:focus-visible{outline:none}.tile:focus-visible .pic{outline:4px solid var(--lagoon)}
+.foot{position:absolute;right:clamp(28px,4.5vw,72px);bottom:12px;font-size:12px;color:rgba(201,182,228,.7)}
+
+/* ===== phones: arcade cabinets ===== */
+#arcade{display:block;min-height:100vh;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,#2c1250 0%,#0a0514 62%);
+  padding:calc(34px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(28px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.floor{position:absolute;left:-40%;right:-40%;bottom:-30px;height:220px;pointer-events:none;background-image:linear-gradient(rgba(255,79,216,.35) 1px,transparent 1px),linear-gradient(90deg,rgba(255,79,216,.35) 1px,transparent 1px);background-size:40px 26px;transform:perspective(300px) rotateX(62deg);transform-origin:bottom}
+.sign{position:relative;text-align:center}
+.sign .disp{font-size:clamp(32px,9vw,44px);line-height:1;color:var(--ember);text-shadow:0 0 14px rgba(255,178,46,.75),0 0 34px rgba(255,91,31,.55)}
+.sign div:last-child{margin-top:8px;font-family:Bungee,sans-serif;font-size:13px;letter-spacing:.3em;color:var(--lagoon);text-shadow:0 0 10px rgba(38,211,208,.8)}
+.cabs{position:relative;margin:26px auto 0;max-width:720px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));gap:12px}
+.cab{display:block;text-decoration:none;padding:7px 7px 10px;border-radius:12px;background:#140a26;border:2px solid var(--c);box-shadow:0 0 16px color-mix(in srgb,var(--c) 35%,transparent);transition:transform .12s}
+.cab:active{transform:scale(.97)}
+.cab .pic{display:block;position:relative;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:#000}
+.cab img{width:100%;height:100%;object-fit:cover;display:block}
+.cab .go{position:absolute;right:6px;bottom:6px;font-family:Bungee,sans-serif;font-size:10px;color:#1a0f2b;background:var(--ember);padding:4px 8px;border-radius:7px}
+.cab .nm{display:block;padding:8px 2px 0;font-family:Bungee,sans-serif;font-size:13px;line-height:1.15}
+.cab .kd{display:block;padding:2px 2px 0;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--c)}
+.afoot{position:relative;margin-top:26px;text-align:center;font-size:12px;color:rgba(201,182,228,.7)}
+
+/* computers and tablets get the console; phones (narrow or short screens) get the arcade */
+@media (min-width:900px) and (min-height:600px){#console{display:block}#arcade{display:none}}
+@media (prefers-reduced-motion:reduce){.bg,.tile,.tile .pic,.play,.cab{transition:none}}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <a class="brand" href="/"><b>GAME BUDDY</b><span>GAMES</span></a>
-  </header>
-  <p class="tag">Pick a game, bruv. Everything plays right here in your browser, on phone or computer.</p>
-
-  <main class="grid" id="grid"></main>
-
-  <footer>Made by Ganda Games · <a href="mailto:ganda-games@googlegroups.com">ganda-games@googlegroups.com</a></footer>
+<div id="console">
+  <div id="bgs" aria-hidden="true"></div>
+  <div class="shade"></div>
+  <div class="ui">
+    <div class="top"><span class="disp">GAME BUDDY</span><span id="count"></span></div>
+    <div class="hero">
+      <span class="kind" id="hKind"></span>
+      <h1 class="disp" id="hName"></h1>
+      <p id="hBlurb"></p>
+      <div class="row"><a class="play" id="hPlay" href="/">▶ PLAY</a><span id="hChips" style="display:contents"></span></div>
+    </div>
+    <nav class="shelf" id="shelf" aria-label="Games"></nav>
+  </div>
+  <div class="foot">Made by Ganda Games · <a href="mailto:ganda-games@googlegroups.com">contact</a></div>
 </div>
+
+<div id="arcade">
+  <div class="floor" aria-hidden="true"></div>
+  <div class="sign"><div class="disp">GAME BUDDY</div><div>ARCADE</div></div>
+  <nav class="cabs" id="cabs" aria-label="Games"></nav>
+  <div class="afoot">Made by Ganda Games · <a href="mailto:ganda-games@googlegroups.com">contact</a></div>
+</div>
+
 <script>
 {
-  // one entry per game: where it lives on game-buddy.co.uk, its tile picture and badges
+  // one entry per game: where it lives on game-buddy.co.uk, its picture, genre, colour and badges
   const GAMES = [
-    {id:'wheelie-fun', name:'Wheelie Fun', href:'/wheelie-fun/', feat:true,
-     blurb:'Kart racing across 53 crazy tracks: jet skis, gliders, giant tubes and a crumbling cliff. Bash rivals, pop wheelies and race friends online.',
-     chips:[['1P'],['Online','on'],['Party','on']]},
-    {id:'football-madness', name:'Football Madness', href:'/football-madness',
-     blurb:'Floodlit derby football. Classic or Specials, where the gold ball scores double.',
-     chips:[['1P'],['2P phones','on'],['Phone pad','pad']]},
-    {id:'arms-house', name:'Arms House', href:'/arms-house',
-     blurb:'Eighteen fighters, one night in London. Arcade, versus and Rumble Mode.',
-     chips:[['1P'],['2P'],['Phone pad','pad']]},
-    {id:'crossbar-challenge', name:'Crossbar Challenge', href:'/crossbar-challenge',
-     blurb:'Ping the bar from further back every level. Fight the wind, top the leaderboard.',
-     chips:[['1P'],['Leaderboard','on']]},
-    {id:'keepy-uppy', name:'Keepy-Uppy King', href:'/keepy-uppy',
-     blurb:'Retro keepy-uppies. How long can you keep the ball off the floor?',
-     chips:[['1P']]},
-    {id:'pinning-ballz', name:'Pinning Ballz', href:'/pinning-ballz',
-     blurb:'Neon pinball with four bonkers tables, jelly bumpers and a boss.',
-     chips:[['1P'],['Leaderboard','on']]}
+    {id:'wheelie-fun', name:'Wheelie Fun', href:'/wheelie-fun/', kind:'Kart racing', c:'#ffb22e',
+     blurb:'53 crazy tracks: jet skis, gliders, giant tubes and a crumbling cliff. Bash rivals, pop wheelies and race friends online.', chips:['1P','Online','Party']},
+    {id:'football-madness', name:'Football Madness', href:'/football-madness', kind:'Football', c:'#26d3d0',
+     blurb:'Floodlit derby football. Classic or Specials, where the gold ball scores double.', chips:['1P','2P phones','Phone pad']},
+    {id:'arms-house', name:'Arms House', href:'/arms-house', kind:'Fighting', c:'#ff4fd8',
+     blurb:'Eighteen fighters, one night in London. Arcade, versus and Rumble Mode.', chips:['1P','2P','Phone pad']},
+    {id:'crossbar-challenge', name:'Crossbar Challenge', href:'/crossbar-challenge', kind:'Skill', c:'#ffd23f',
+     blurb:'Ping the bar from further back every level. Fight the wind, top the leaderboard.', chips:['1P','Leaderboard']},
+    {id:'keepy-uppy', name:'Keepy-Uppy King', href:'/keepy-uppy', kind:'Retro', c:'#7dd3fc',
+     blurb:'Retro keepy-uppies. How long can you keep the ball off the floor?', chips:['1P']},
+    {id:'pinning-ballz', name:'Pinning Ballz', href:'/pinning-ballz', kind:'Pinball', c:'#b98bff',
+     blurb:'Neon pinball with four bonkers tables, jelly bumpers and a boss.', chips:['1P','Leaderboard']}
   ];
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  document.getElementById('grid').innerHTML = GAMES.map(g => `
-    <a class="card${g.feat ? ' feat' : ''}" href="${esc(g.href)}" aria-label="Play ${esc(g.name)}">
-      <div class="shot"><img src="/assets/games/${esc(g.id)}.jpg" alt="" loading="${g.feat ? 'eager' : 'lazy'}" width="640" height="360"><span class="play">▶ PLAY</span></div>
-      <div class="body"><h2>${esc(g.name)}</h2><p>${esc(g.blurb)}</p>
-        <div class="chips">${g.chips.map(([t, c]) => `<i class="${c || ''}">${esc(t)}</i>`).join('')}</div></div>
-    </a>`).join('');
+  const img = g => '/assets/games/' + g.id + '.jpg';
+  const $ = id => document.getElementById(id);
+
+  // phones: arcade cabinets
+  $('cabs').innerHTML = GAMES.map(g => `<a class="cab" href="${esc(g.href)}" style="--c:${esc(g.c)}" aria-label="Play ${esc(g.name)}">
+    <span class="pic"><img src="${img(g)}" alt="" width="640" height="360"><span class="go">▶ PLAY</span></span>
+    <span class="nm">${esc(g.name)}</span><span class="kd">${esc(g.kind)}</span></a>`).join('');
+
+  // computers and tablets: console home screen
+  $('count').textContent = GAMES.length + ' games · free in your browser';
+  $('bgs').innerHTML = GAMES.map((g, i) => `<img class="bg${i ? '' : ' on'}" src="${img(g)}" alt="" loading="${i ? 'lazy' : 'eager'}">`).join('');
+  $('shelf').innerHTML = GAMES.map((g, i) => `<a class="tile${i ? '' : ' on'}" href="${esc(g.href)}" data-i="${i}" aria-label="${esc(g.name)}">
+    <span class="pic"><img src="${img(g)}" alt="" width="640" height="360"></span><span class="nm">${esc(g.name)}</span></a>`).join('');
+  const tiles = [...document.querySelectorAll('.tile')], bgs = [...document.querySelectorAll('.bg')];
+  let cur = -1;
+  const pick = i => {
+    if (i === cur) return; cur = i; const g = GAMES[i];
+    tiles.forEach((t, k) => t.classList.toggle('on', k === i));
+    bgs.forEach((b, k) => { if (k === i) b.loading = 'eager'; b.classList.toggle('on', k === i); });
+    $('hKind').textContent = g.kind.toUpperCase();
+    $('hName').textContent = g.name;
+    $('hBlurb').textContent = g.blurb;
+    $('hPlay').href = g.href; $('hPlay').setAttribute('aria-label', 'Play ' + g.name);
+    $('hChips').innerHTML = g.chips.map(c => `<span class="chip">${esc(c)}</span>`).join('');
+  };
+  tiles.forEach((t, i) => { t.addEventListener('mouseenter', () => pick(i)); t.addEventListener('focus', () => pick(i)); });
+  // console controls: arrow keys move along the shelf, Enter plays
+  document.addEventListener('keydown', e => {
+    if (getComputedStyle($('console')).display === 'none') return;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+      e.preventDefault(); const n = (cur + (e.key === 'ArrowRight' ? 1 : -1) + GAMES.length) % GAMES.length; tiles[n].focus();
+    } else if (e.key === 'Enter' && !(document.activeElement && document.activeElement.closest('a'))) {
+      location.href = GAMES[cur].href;
+    }
+  });
+  pick(0);
 }
 </script>
 </body>
