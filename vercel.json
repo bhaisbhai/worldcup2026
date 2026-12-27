@@ -48,7 +48,6 @@
     { "src": "/wheelie-fun/?", "dest": "https://game-buddy-pl.vercel.app/games/wheelie-fun-turbo/" },
     { "src": "/crossbar-challenge/?", "dest": "https://game-buddy-pl.vercel.app/games/crossbar-challenge/index.html" },
     { "src": "/pinning-ballz/?", "dest": "https://game-buddy-pl.vercel.app/games/pinning-ballz/index.html" },
-    { "src": "/streatham-fighter/?", "dest": "https://game-buddy-pl.vercel.app/games/streatham-fighter/index.html" },
     { "src": "/", "dest": "/games.html" },
     { "src": "/games/?", "dest": "/games.html" },
     { "src": "/keepy-uppy/?", "dest": "/keepy-uppy.html" },

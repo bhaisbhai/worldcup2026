@@ -21,11 +21,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://game-buddy.co.uk/streatham-fighter</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://game-buddy.co.uk/keepy-uppy</loc>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>

@@ -77,10 +77,7 @@ footer a{color:var(--mut)}
      chips:[['1P']]},
     {id:'pinning-ballz', name:'Pinning Ballz', href:'/pinning-ballz',
      blurb:'Neon pinball with four bonkers tables, jelly bumpers and a boss.',
-     chips:[['1P'],['Leaderboard','on']]},
-    {id:'streatham-fighter', name:'Streatham Fighter', href:'/streatham-fighter',
-     blurb:'Six-level South London dash. Dodge the crowds, fight the ambushes, beat the boss.',
-     chips:[['1P']]}
+     chips:[['1P'],['Leaderboard','on']]}
   ];
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   document.getElementById('grid').innerHTML = GAMES.map(g => `
